@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#111318">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <title>FeversDevs Chess</title>
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div class="brand"><span class="brand-mark">♞</span><div><b>FeversDevs Chess</b><small>Твоя шахматная арена</small></div></div>
+      <span class="offline" id="networkState">ОФЛАЙН-ИГРА</span>
+    </header>
+
+    <section class="profile card">
+      <label class="avatar-wrap" for="avatarInput" title="Выбрать фото">
+        <img id="avatar" alt="Аватар" src="icons/avatar.svg">
+        <span class="camera">＋</span>
+      </label>
+      <input id="avatarInput" type="file" accept="image/*" hidden>
+      <div class="profile-info">
+        <label class="muted" for="nickname">ТВОЙ ПРОФИЛЬ</label>
+        <input id="nickname" maxlength="20" value="FeversDevs" aria-label="Никнейм">
+        <div class="rating">ELO <strong id="elo">1200</strong></div>
+      </div>
+      <div class="stats"><b id="wins">0</b><small>ПОБЕД</small><b id="losses">0</b><small>ПОРАЖ.</small><b id="draws">0</b><small>НИЧЬИ</small></div>
+    </section>
+
+    <section class="card setup">
+      <div class="section-title">НОВАЯ ПАРТИЯ <span class="muted">01 / ИГРА</span></div>
+      <div class="two">
+        <label>ТВОЯ СТОРОНА
+          <select id="side"><option value="w">Белые</option><option value="b">Чёрные</option></select>
+        </label>
+        <label>СОПЕРНИК
+          <select id="bot">
+            <option value="rookie">Новичок</option>
+            <option value="club" selected>Любитель</option>
+            <option value="pro">Профи</option>
+            <option value="master">Мастер</option>
+          </select>
+        </label>
+      </div>
+      <button id="newGame" class="primary">Начать партию <span>→</span></button>
+    </section>
+
+    <section class="card game">
+      <div class="game-head"><div><span class="muted">СОПЕРНИК</span><b id="opponent">Любитель · бот</b></div><div class="bot-avatar">♟</div></div>
+      <div id="status" class="status">Выбери настройки и начни партию</div>
+      <div id="board" class="board" role="grid" aria-label="Шахматная доска"></div>
+      <div class="game-foot"><span id="turnText">Ожидание начала</span><button id="flip" class="ghost">↻ Перевернуть</button></div>
+      <div class="actions"><button id="undo" class="secondary">Отменить ход</button><button id="resign" class="secondary">Сдаться</button></div>
+    </section>
+    <footer>Локальный профиль · Сохранение на этом устройстве</footer>
+  </main>
+  <script defer src="app-loader.js"></script>
+</body>
+</html>
